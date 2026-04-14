@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daja Readings</title>
+  <meta name="theme-color" content="#ff4fd8" />
+  <style>
+    :root{
+      --bg1:#140021;
+      --bg2:#2b0a4a;
+      --panel:#24083d;
+      --panel2:#34105b;
+      --text:#fff4ff;
+      --muted:#f6c9ff;
+      --pink:#ff4fd8;
+      --hot:#ff8a00;
+      --yellow:#ffe761;
+      --cyan:#60f7ff;
+      --purple:#b85cff;
+      --border:rgba(255,255,255,.14);
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,79,216,.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(96,247,255,.14), transparent 24%),
+        radial-gradient(circle at bottom center, rgba(255,138,0,.12), transparent 30%),
+        linear-gradient(180deg,var(--bg1),var(--bg2) 60%,#130021);
+      min-height:100vh;
+    }
+    .stars, .stars2{
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 1.3px),
+        radial-gradient(circle, rgba(255,231,97,.9) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(96,247,255,.9) 1px, transparent 1.4px);
+      background-size: 120px 120px, 170px 170px, 220px 220px;
+      background-position: 0 0, 40px 70px, 80px 30px;
+      opacity:.25;
+    }
+    .stars2{opacity:.18; transform:scale(1.2)}
+    .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:18px;}
+    .hero{
+      border:1px solid var(--border);
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      background:linear-gradient(135deg, rgba(255,79,216,.17), rgba(184,92,255,.13), rgba(96,247,255,.12));
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:260px;height:260px;border-radius:50%;
+      right:-60px; top:-70px;
+      background:radial-gradient(circle, rgba(255,231,97,.25), transparent 62%);
+    }
+    .badge{
+      display:inline-block;
+      background:linear-gradient(135deg,var(--pink),var(--hot));
+      color:#28002f;
+      border-radius:999px;
+      padding:8px 14px;
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.5px;
+      box-shadow:var(--shadow);
+    }
+    h1{
+      font-size:clamp(34px,7vw,68px);
+      margin:12px 0 8px;
+      line-height:1;
+      text-shadow:0 0 18px rgba(255,79,216,.25);
+    }
+    .sub{
+      max-width:780px;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.55;
+      margin:0;
+    }
+    .heroRow{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .heroChip{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--border);
+      color:var(--text);
+      font-weight:700;
+      font-size:14px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(36,8,61,.94), rgba(26,8,44,.94));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .panel h2,.panel h3{margin:0 0 12px}
+    label{
+      display:block;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+    select, button{
+      width:100%;
+      border:none;
+      border-radius:16px;
+      padding:14px 16px;
+      font-size:16px;
+      font-weight:800;
+    }
+    select{
+      color:var(--text);
+      background:var(--panel2);
+      border:1px solid var(--border);
+      appearance:none;
+    }
+    button{
+      cursor:pointer;
+      color:#25002a;
+      background:linear-gradient(135deg,var(--yellow),var(--pink),var(--hot));
+      box-shadow:var(--shadow);
+      margin-top:12px;
+    }
+    button.secondary{
+      background:linear-gradient(135deg,var(--cyan),var(--purple));
+      color:#140021;
+    }
+    .dateBox{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--muted);
+      font-weight:700;
+    }
+    .signGrid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .signBtn{
+      width:100%;
+      padding:12px 8px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      font-weight:800;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .signBtn.active{
+      background:linear-gradient(135deg, rgba(255,79,216,.28), rgba(255,138,0,.24));
+      box-shadow:0 0 0 1px rgba(255,231,97,.25) inset;
+    }
+    .cardGrid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    .card{
+      padding:16px;
+      border-radius:20px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+    }
+    .cardTitle{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:18px;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+    .bigReading{
+      padding:18px;
+      border-radius:22px;
+      margin-top:14px;
+      background:linear-gradient(135deg, rgba(255,79,216,.13), rgba(96,247,255,.08));
+      border:1px solid var(--border);
+    }
+    .bigReading p{
+      margin:0;
+      line-height:1.7;
+      color:#fff6ff;
+      font-size:17px;
+    }
+    .details{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .detail{
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+    }
+    .detail .k{
+      color:var(--muted);
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+      font-weight:900;
+    }
+    .detail .v{
+      margin-top:6px;
+      font-weight:900;
+      font-size:19px;
+    }
+    .mini{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+    }
+    .compat{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:10px;
+    }
+    .compat div{
+      padding:12px;
+      text-align:center;
+      border-radius:16px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      font-weight:800;
+    }
+    .footer{
+      text-align:center;
+      color:var(--muted);
+      padding:24px 10px 30px;
+      font-size:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .signGrid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 640px){
+      .cardGrid,.details,.compat{grid-template-columns:1fr}
+      .signGrid{grid-template-columns:repeat(2,1fr)}
+      .wrap{padding:14px}
+      .panel,.hero{padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">FUN • FLASHY • DAILY ASTROLOGY</div>
+      <h1>✨ Daja Readings ✨</h1>
+      <p class="sub">Pick your zodiac sign and get your daily horoscope with love energy, money vibes, career guidance, mood, lucky number, lucky color, best time of day, compatibility, and a fresh affirmation.</p>
+      <div class="heroRow">
+        <div class="heroChip">12 Zodiac Signs</div>
+        <div class="heroChip">Love • Money • Career</div>
+        <div class="heroChip">Lucky Number & Color</div>
+        <div class="heroChip">Compatibility Match</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Choose Your Sign</h2>
+        <label for="signSelect">Zodiac Sign</label>
+        <select id="signSelect"></select>
+        <button id="generateBtn">Reveal My Reading</button>
+        <button id="randomBtn" class="secondary" type="button">Surprise Me With a Random Sign</button>
+        <div class="dateBox" id="dateBox"></div>
+        <div class="signGrid" id="signGrid"></div>
+      </section>
+
+      <section class="panel">
+        <h2 id="signHeader">Today's Cosmic Energy</h2>
+        <div class="bigReading">
+          <p id="mainReading">Choose a sign to see your daily message.</p>
+        </div>
+
+        <div class="details">
+          <div class="detail"><div class="k">Mood</div><div class="v" id="mood">—</div></div>
+          <div class="detail"><div class="k">Best Time</div><div class="v" id="bestTime">—</div></div>
+          <div class="detail"><div class="k">Lucky Number</div><div class="v" id="luckyNumber">—</div></div>
+          <div class="detail"><div class="k">Lucky Color</div><div class="v" id="luckyColor">—</div></div>
+        </div>
+
+        <div class="mini">
+          <h3>Best Compatibility Today</h3>
+          <div class="compat" id="compatibility"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:18px;">
+      <h2>Daily Horoscope Breakdown</h2>
+      <div class="cardGrid">
+        <div class="card">
+          <div class="cardTitle">💖 Love</div>
+          <div id="loveReading">—</div>
+        </div>
+        <div class="card">
+          <div class="cardTitle">💸 Money</div>
+          <div id="moneyReading">—</div>
+        </div>
+        <div class="card">
+          <div class="cardTitle">💼 Career</div>
+          <div id="careerReading">—</div>
+        </div>
+        <div class="card">
+          <div class="cardTitle">🌈 Affirmation</div>
+          <div id="affirmation">—</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Daja Readings • Daily astrology entertainment web app
+    </div>
+  </div>
+
+  <script>
+    const signs = {
+      Aries: {symbol:"♈",main:"Your fire is loud today, Aries. You are being pushed to move on an idea you have been sitting on. Trust your first instinct, but do not rush so fast that you miss a detail that matters.",love:"Passion is high today. Be direct, but make room for someone else’s feelings. Confidence attracts the right energy when it is balanced with warmth.",money:"A quick opportunity may show up, but read the fine print first. Spend on what pushes you forward, not just what feels exciting for the moment.",career:"You are giving leader energy. Speak up in group settings and take initiative on the task nobody wants to handle.",mood:"Bold & magnetic",bestTime:"2:00 PM – 4:00 PM",luckyNumber:"9",luckyColor:"Hot Pink",compat:["Leo","Sagittarius","Gemini"],affirmation:"I move with courage, clarity, and power."},
+      Taurus: {symbol:"♉",main:"Today is about protecting your peace, Taurus. Slow and steady wins right now, especially when everyone else feels chaotic. Your calm presence helps you make the smartest move.",love:"Softness works in your favor today. Let affection show through small, steady actions instead of expecting dramatic gestures.",money:"A practical money choice today sets you up for comfort later. Stick to what feels solid and avoid impulse spending.",career:"Your consistency stands out. Somebody notices the quality of your work even if they do not say it right away.",mood:"Grounded & glowing",bestTime:"10:00 AM – 12:00 PM",luckyNumber:"6",luckyColor:"Emerald Green",compat:["Virgo","Capricorn","Cancer"],affirmation:"I attract stability, beauty, and lasting abundance."},
+      Gemini: {symbol:"♊",main:"Your mind is moving fast today, Gemini, and that can work in your favor if you focus it. Conversations, texts, and random ideas may lead to something bigger than expected.",love:"Flirty energy is strong. A fun conversation can turn deeper if you let your real thoughts show instead of keeping it all playful.",money:"A clever idea can save you money or create more of it. Write everything down before the thought disappears.",career:"Networking is your superpower today. Reach out, follow up, and say yes to useful conversations.",mood:"Curious & electric",bestTime:"1:00 PM – 3:00 PM",luckyNumber:"5",luckyColor:"Neon Yellow",compat:["Libra","Aquarius","Aries"],affirmation:"My voice opens doors and my ideas have value."},
+      Cancer: {symbol:"♋",main:"You are extra intuitive today, Cancer. Listen to what your energy says before your logic tries to talk over it. Home, comfort, and emotional clarity matter more than outside noise.",love:"Emotional honesty brings you closer to the right person. Guarding your feelings too tightly may block a beautiful moment.",money:"Take a caring approach to your finances. Small savings choices create stronger security than emotional spending.",career:"You work best in calm spaces today. Protect your focus and trust the quiet strength you bring to every room.",mood:"Soft but powerful",bestTime:"7:00 PM – 9:00 PM",luckyNumber:"2",luckyColor:"Silver",compat:["Scorpio","Pisces","Taurus"],affirmation:"I honor my feelings and trust my inner wisdom."},
+      Leo: {symbol:"♌",main:"You are shining today, Leo. Attention finds you naturally, but the real win comes from using your spotlight to inspire, not just impress. Let your confidence be generous.",love:"Romance feels exciting today. Your charm is high, and somebody may be more drawn to you than you realize.",money:"Treat yourself smartly, not recklessly. Luxury feels good, but long-term power feels even better.",career:"This is a strong day for visibility. Post, present, pitch, or step forward where your talent can be seen.",mood:"Radiant & unstoppable",bestTime:"12:00 PM – 2:00 PM",luckyNumber:"1",luckyColor:"Gold",compat:["Aries","Sagittarius","Libra"],affirmation:"My light is powerful, joyful, and impossible to ignore."},
+      Virgo: {symbol:"♍",main:"Precision is your gift today, Virgo. What seems small to others is exactly where your magic is. Organize the mess, tighten the plan, and trust your ability to improve anything you touch.",love:"Avoid overthinking every word. Genuine care matters more than perfect timing today.",money:"A budget tweak, canceled subscription, or better system could help more than expected. Small fixes bring bigger relief.",career:"You are in problem-solver mode. Somebody may rely on your eye for detail to keep a project from slipping.",mood:"Focused & sharp",bestTime:"9:00 AM – 11:00 AM",luckyNumber:"4",luckyColor:"Lavender",compat:["Taurus","Capricorn","Cancer"],affirmation:"I create order, peace, and progress with every choice."},
+      Libra: {symbol:"♎",main:"Balance is your theme today, Libra. You are being asked to stop people-pleasing and start choosing what actually feels aligned. Beauty and truth work best together now.",love:"Romantic energy feels sweet and magnetic. If you want clarity, ask for it gently instead of waiting for perfect timing.",money:"You may be tempted by something pretty. Pause and ask whether it fits your real priorities before buying.",career:"Partnership energy is strong. Collaboration brings more success than trying to carry everything alone.",mood:"Charming & centered",bestTime:"3:00 PM – 5:00 PM",luckyNumber:"7",luckyColor:"Sky Blue",compat:["Gemini","Aquarius","Leo"],affirmation:"I choose harmony without abandoning myself."},
+      Scorpio: {symbol:"♏",main:"Your intensity is extra sharp today, Scorpio. You can feel what is hidden under the surface, and that gives you an advantage. Use that insight to protect your peace, not fuel drama.",love:"Depth matters more than surface attraction right now. A real connection feels undeniable today.",money:"Keep your plans private until they are solid. Quiet strategy works better than loud announcements.",career:"This is a strong day for research, planning, and making powerful moves behind the scenes.",mood:"Focused & mysterious",bestTime:"8:00 PM – 10:00 PM",luckyNumber:"8",luckyColor:"Crimson",compat:["Cancer","Pisces","Virgo"],affirmation:"I trust my power and move with purpose."},
+      Sagittarius: {symbol:"♐",main:"Adventure energy is calling today, Sagittarius. A new idea, plan, or invitation could spark your spirit. Say yes to expansion, but do not ignore the practical side of your excitement.",love:"Fun, honesty, and laughter bring the best romantic energy today. Keep it real and keep it light.",money:"Spend on growth, not just entertainment. What you invest in learning or movement may pay off later.",career:"Your optimism is contagious. Pitch the idea, start the project, or explore the opportunity that feels bigger than your comfort zone.",mood:"Wild & inspired",bestTime:"11:00 AM – 1:00 PM",luckyNumber:"3",luckyColor:"Orange",compat:["Aries","Leo","Aquarius"],affirmation:"I am open to blessings, movement, and expansion."},
+      Capricorn: {symbol:"♑",main:"Discipline looks beautiful on you today, Capricorn. While others get distracted, you are building something lasting. Keep going even if the reward is not visible yet.",love:"Reliability speaks loudly today. Show care through consistency and clear actions, not mixed signals.",money:"This is a strong day for planning, saving, or making a smart long-term move. Future you will be grateful.",career:"You are in boss mode. Set the tone, tighten the plan, and trust your ability to handle the big picture.",mood:"Ambitious & locked in",bestTime:"6:00 AM – 8:00 AM",luckyNumber:"10",luckyColor:"Black",compat:["Taurus","Virgo","Scorpio"],affirmation:"I build success one powerful choice at a time."},
+      Aquarius: {symbol:"♒",main:"Your originality is extra strong today, Aquarius. Something unconventional may be exactly what works. Let yourself think differently and stop worrying whether everyone else gets it yet.",love:"Connection grows through honesty and individuality today. Somebody may be drawn to your mind before anything else.",money:"A new tool, idea, or system could improve how you manage money. Innovation works in your favor.",career:"You shine when you bring a fresh perspective. Today is not for blending in.",mood:"Inventive & free",bestTime:"4:00 PM – 6:00 PM",luckyNumber:"11",luckyColor:"Electric Blue",compat:["Gemini","Libra","Sagittarius"],affirmation:"My originality is a gift and my vision matters."},
+      Pisces: {symbol:"♓",main:"Your imagination is wide open today, Pisces. Dreams, signs, and emotions all feel louder. Protect your energy and pour that sensitivity into something creative or healing.",love:"Tender energy surrounds you. A gentle moment can mean more than a dramatic display today.",money:"Trust your intuition, but keep one eye on the facts. Magic and practicality can exist together.",career:"Creative work flows beautifully right now. Let your ideas come first, then shape them into something useful.",mood:"Dreamy & intuitive",bestTime:"9:00 PM – 11:00 PM",luckyNumber:"12",luckyColor:"Seafoam",compat:["Cancer","Scorpio","Taurus"],affirmation:"I trust divine timing and welcome inspired flow."}
+    };
+
+    const select = document.getElementById('signSelect');
+    const signGrid = document.getElementById('signGrid');
+    const signsList = Object.keys(signs);
+
+    signsList.forEach(sign => {
+      const opt = document.createElement('option');
+      opt.value = sign;
+      opt.textContent = `${signs[sign].symbol} ${sign}`;
+      select.appendChild(opt);
+
+      const btn = document.createElement('button');
+      btn.className = 'signBtn';
+      btn.textContent = `${signs[sign].symbol} ${sign}`;
+      btn.type = 'button';
+      btn.onclick = () => {
+        select.value = sign;
+        renderSign(sign);
+      };
+      signGrid.appendChild(btn);
+    });
+
+    function updateActiveButtons(activeSign){
+      document.querySelectorAll('.signBtn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.includes(activeSign));
+      });
+    }
+
+    function renderSign(sign){
+      const s = signs[sign];
+      document.getElementById('signHeader').textContent = `${s.symbol} ${sign} Daily Reading`;
+      document.getElementById('mainReading').textContent = s.main;
+      document.getElementById('loveReading').textContent = s.love;
+      document.getElementById('moneyReading').textContent = s.money;
+      document.getElementById('careerReading').textContent = s.career;
+      document.getElementById('mood').textContent = s.mood;
+      document.getElementById('bestTime').textContent = s.bestTime;
+      document.getElementById('luckyNumber').textContent = s.luckyNumber;
+      document.getElementById('luckyColor').textContent = s.luckyColor;
+      document.getElementById('affirmation').textContent = s.affirmation;
+      document.getElementById('compatibility').innerHTML = s.compat.map(x => `<div>${x}</div>`).join('');
+      updateActiveButtons(sign);
+      localStorage.setItem('dajaReadingsSelectedSign', sign);
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', () => renderSign(select.value));
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const sign = signsList[Math.floor(Math.random() * signsList.length)];
+      select.value = sign;
+      renderSign(sign);
+    });
+
+    const now = new Date();
+    document.getElementById('dateBox').textContent =
+      `Today's vibe: ${now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric', year:'numeric' })}`;
+
+    const saved = localStorage.getItem('dajaReadingsSelectedSign') || 'Leo';
+    select.value = saved;
+    renderSign(saved);
+  </script>
+</body>
+</html>
